@@ -15,7 +15,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Tajawal,system
 .page::after{content:"";position:absolute;inset:22px;border:1px solid var(--gold);border-radius:3px;pointer-events:none}
 .orn{position:absolute;width:54px;height:54px;color:var(--gold)}.orn.a{top:8px;right:8px}.orn.b{top:8px;left:8px;transform:scaleX(-1)}.orn.c{bottom:8px;right:8px;transform:scaleY(-1)}.orn.d{bottom:8px;left:8px;transform:scale(-1)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:26px;font-size:14px;color:var(--mute)}
-.ph .logo{width:70px;height:auto}
+.ph .logo{height:58px;width:auto}.ph .moe{height:48px;width:auto}
+.clogos{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,60px);margin-bottom:10px}.clogos .moe{height:clamp(80px,14vw,120px)}.clogos .logo{height:clamp(110px,18vw,160px)}
 .pf{position:absolute;bottom:34px;inset-inline:0;text-align:center;font-size:13px;color:var(--mute)}
 h2{font:700 30px/1.3 Amiri,Tajawal,serif;color:var(--g);margin:0 0 6px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:2px;background:linear-gradient(to left,var(--gold),transparent)}
@@ -115,14 +116,14 @@ window.make3D=function(el,data,max,shape){
 }</script>
 
 <script>{
-const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQKz9rpSGuS5_kOjJDuWOyuiayqoTbF43VH8dX0pDV26L8Z0FoiYGr8100ccWGzg6SWWrTSAaEL-zRn/pub?gid=1388024774&single=true&output=csv',LOGO=`<svg viewBox="0 0 120 66" class="logo"><rect x="6" y="16" width="34" height="34" rx="9" fill="#2C4C86" transform="rotate(-16 23 33)"/><text x="23" y="34" transform="rotate(-16 23 33)" font-size="19" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Tajawal">!</text><rect x="80" y="16" width="34" height="34" rx="9" fill="#F2A63D" transform="rotate(16 97 33)"/><text x="97" y="35" transform="rotate(16 97 33)" font-size="19" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Tajawal">؟</text><rect x="41" y="6" width="38" height="38" rx="11" fill="#2E9E4F"/><path d="M50 26 L57 33 L71 17" stroke="#fff" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQKz9rpSGuS5_kOjJDuWOyuiayqoTbF43VH8dX0pDV26L8Z0FoiYGr8100ccWGzg6SWWrTSAaEL-zRn/pub?gid=1388024774&single=true&output=csv',LOGO=`<img class="logo" src="logo-nafs.png" alt="نافس">`,MOE=`<img class="moe" src="logo-moe.png" alt="وزارة التعليم">`;
 const T=10,OPEN=10;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const AR='٠١٢٣٤٥٦٧٨٩',en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
 function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);R.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 const LV=['ممتاز','جيد جداً','جيد','مقبول','ضعيف'];
 const orn='<svg class="orn a"><use href="#orn"/></svg><svg class="orn b"><use href="#orn"/></svg><svg class="orn c"><use href="#orn"/></svg><svg class="orn d"><use href="#orn"/></svg>';
-let pg=0;const page=(id,inner,head=true)=>{pg++;return `<section class="page" id="${id}">${orn}${head?`<div class="ph">${LOGO}<span>تقرير منصة نافس العلوم — المتوسطة ١٦٧</span></div>`:''}${inner}<div class="pf">${pg}</div></section>`};
+let pg=0;const page=(id,inner,head=true)=>{pg++;return `<section class="page" id="${id}">${orn}${head?`<div class="ph">${MOE}<span>تقرير منصة نافس العلوم — المتوسطة ١٦٧</span>${LOGO}</div>`:''}${inner}<div class="pf">${pg}</div></section>`};
 function build(text){
  const recs=parseCSV(text).slice(1).map(r=>(r[1]||'').trim()).filter(Boolean);
  let stuIn=0,guest=0;const res=[],notes=[];
@@ -157,7 +158,7 @@ function build(text){
  const N=notes.slice(-4).reverse();
  const sections=[['thanks','شكر وتقدير'],['intro','المقدمة'],['goals','أهداف المنصة ومنهجية التقرير'],['kpi','المؤشرات العامة ونتائج الاختبارات'],['levels','توزيع المستويات والمشاركة'],['honor','لوحة الشرف وآراء الطالبات'],['rec','التوصيات'],['end','الخاتمة والاعتماد']];
  pg=0;let H='';
- H+=page('cover',`<div class="cover">${LOGO.replace('class="logo"','class="logo" style="width:min(260px,60vw)"')}<p class="brand">نافس العلوم</p>
+ H+=page('cover',`<div class="cover"><div class="clogos">${MOE}${LOGO}</div><p class="brand">نافس العلوم</p>
  <h1>تقرير نتائج التدريب على الاختبارات الوطنية (نافس)</h1><p class="tag">مادة العلوم — الصف الثالث المتوسط</p>
  <div class="seal">العام الدراسي<br>١٤٤٧–١٤٤٨هـ</div>
  <div class="facts"><div>المدرسة: <b>المتوسطة ١٦٧</b></div><div>معلمة المادة: <b>أ. نورة القحطاني</b></div><div>مديرة المدرسة: <b>أ. ريم البيشي</b></div><div>إعداد المنصة: <b>المدربة هيله فهد</b></div><div>التاريخ: <b>${hij}</b></div><div>الموافق: <b>${greg}</b></div></div></div>`,false);
