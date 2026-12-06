@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملف إنجاز المعلمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal school report, warm
+   IDEA: printed, framed A4 report booklet the principal signs
+   PICTURE: real 3D columns and cubes on a white plinth
+   COLOUR and TYPE: NAFS green frame, gold inner rule; Cairo throughout
+   LAYOUT: cover, thanks, contents, then one framed page per section */
+:root{color-scheme:light;--bg:#dfe6ea;--paper:#fff;--ink:#0d2430;--mute:#55707c;--g:#0e4f66;--g2:#1a7a9c;--gold:#c9971c;--line:#d9e4e9;--red:#c8473b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,system-ui,sans-serif;overflow-x:clip}
+.page{position:relative;width:min(880px,100%);aspect-ratio:736/1043;margin:26px auto;background:#faf9f6 url(bg.jpg) center/100% 100% no-repeat;padding:20% 9% 23%;box-shadow:0 8px 30px rgba(10,40,60,.18);overflow:hidden}
+.page>.in{background:rgba(250,249,246,.9);border-radius:14px;padding:4px 6px;height:100%;overflow:hidden}
+.orn{display:none}
+.ph{position:absolute;top:5.5%;inset-inline-start:30%;inset-inline-end:30%;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--mute);text-align:center}
+.ph .logo{height:54px;width:auto}.ph .moe{height:48px;width:auto}
+.clogos{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,60px);margin-bottom:10px}.clogos .moe{height:clamp(80px,14vw,120px)}.clogos .logo{height:clamp(110px,18vw,160px)}
+.pf{position:absolute;bottom:3%;inset-inline-end:7%;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--g)}
+h2{font:800 26px/1.4 Cairo,sans-serif;color:var(--g);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(to left,var(--gold),transparent)}
+h3{font-size:20px;margin:26px 0 8px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+p{margin:0 0 10px;font-size:16px;line-height:1.85;text-align:justify}
+@media (max-width:600px){.page{aspect-ratio:auto;min-height:150vw;margin:10px 0;padding:34% 6% 30%;background-size:100% auto,auto}.ph{display:none}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;width:210mm;height:297mm;aspect-ratio:auto;page-break-after:always;break-after:page}.noprint{display:none!important}}
+@page{size:A4;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#0e4f66;color:#fff;padding:10px max(4vw,14px);font-size:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:#fff;color:#0e4f66;cursor:pointer;min-height:44px;text-decoration:none;display:inline-grid;place-items:center}
+.cover .in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;background:transparent}.cover{display:block}
+.cover .logo{height:clamp(100px,16vw,150px);width:auto}
+.kicker{font-size:18px;color:var(--mute);margin:0;text-align:center}
+.cover h1{font:800 clamp(34px,6vw,52px)/1.2 Cairo;color:var(--g);margin:6px 0}
+.tname{font:800 clamp(24px,4vw,32px)/1.3 Cairo;margin:8px 0 2px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;width:min(540px,100%);margin-top:18px;text-align:start}
+.facts div{border-bottom:1px dashed var(--line);padding:6px 0;font-size:15px}.facts b{color:var(--g)}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#0e4f66,#1a7a9c);color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:56px;box-shadow:0 6px 14px rgba(14,79,102,.22);transition:transform .15s}
+.menu a:hover{transform:translateY(-2px)}
+.menu .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);font-weight:800}
+.menu .cnt{margin-inline-start:auto;font-size:12px;background:rgba(255,255,255,.2);border-radius:20px;padding:1px 9px}
+@media(max-width:600px){.menu{grid-template-columns:1fr}}
+.desc{background:#eef5f8;border-inline-start:4px solid var(--g2);border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ev figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.ev img{display:block;width:100%;height:170px;object-fit:cover}
+.ev figcaption{padding:8px 10px;font-size:14px}
+.ev .del{position:absolute;top:6px;left:6px;border:0;border-radius:8px;background:rgba(200,71,59,.9);color:#fff;font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.card b{color:var(--g)}.card a{color:var(--g2);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.kp div{border:1px solid var(--line);border-top:4px solid var(--g2);border-radius:12px;padding:10px;text-align:center}
+.kp b{display:block;font-size:26px;color:var(--g2);line-height:1.2}.kp span{font-size:13px;color:var(--mute)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.add label,.add button{font:inherit;font-weight:700;border:2px dashed var(--g2);color:var(--g);background:#f3f9fb;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.add input[type=text]{font:inherit;font-size:16px;flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute);font-size:15px}
+table.cv{width:100%;border-collapse:collapse;font-size:15px}table.cv th{width:34%;background:#0e4f66;color:#fff;font-weight:600;padding:8px;text-align:start;border-bottom:1px solid #fff}
+table.cv td{padding:8px;border-bottom:1px solid var(--line)}table.cv td[contenteditable]{background:#fbfdfe;outline-color:var(--g2)}
+.bars .row{display:grid;grid-template-columns:6em minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.track{height:14px;background:var(--line);border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#0e4f66,#2a8db0)}
+blockquote{margin:0 0 8px;padding:7px 14px;border-inline-start:4px solid var(--gold);background:#fbf7ea;border-radius:8px;font-size:15px;line-height:1.6}
+blockquote cite{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.navbar{display:none;max-width:880px;margin:-12px auto 30px;gap:10px;justify-content:space-between;padding:0 6px}
+.navbar button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:#0e4f66;color:#fff;cursor:pointer}
+.navbar button.home{background:#c9971c}.navbar button:disabled{opacity:.35}
+body.routed .page{display:none}body.routed .page.show{display:block}body.routed .navbar.show{display:flex}
+@media print{body.routed .page{display:block!important}.navbar,.noprint,.add,.ev .del{display:none!important}.page>.in{overflow:hidden}}
+</style>
+<div class="toolbar noprint"><span>ملف إنجاز المعلمة — الشواهد التي تضيفينها تُحفظ في هذا الجهاز</span><span style="display:flex;gap:8px"><a class="btn" href="report-print.html">التقرير</a><button class="btn" onclick="window.print()">طباعة / حفظ PDF</button></span></div>
+<div id="R"></div>
+<script>{
+const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQKz9rpSGuS5_kOjJDuWOyuiayqoTbF43VH8dX0pDV26L8Z0FoiYGr8100ccWGzg6SWWrTSAaEL-zRn/pub?gid=1388024774&single=true&output=csv';
+const LOGO='<img class="logo" src="logo-nafs.png" alt="نافس">';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const S=[
+['cv','السيرة الذاتية','البيانات الشخصية والمؤهلات والخبرات.'],
+['duties','أداء الواجبات الوظيفية','التقيد بالأنظمة والتعليمات، وأداء المهام والمناوبات والانتظار، وإنجاز ما يُكلَّف به في وقته.'],
+['prof','التفاعل مع المجتمع المهني','المشاركة في مجتمعات التعلم المهنية، والدورات وورش العمل، وتبادل الزيارات وتبادل الخبرات مع الزميلات.'],
+['parents','التفاعل مع أولياء الأمور','التواصل الفاعل مع أولياء الأمور، وإطلاعهم على مستوى بناتهن، وإشراكهم في دعم تعلّمهن.'],
+['strat','التنويع في استراتيجيات التدريس','توظيف استراتيجيات تدريس متنوعة تراعي الفروق الفردية وتنمي التفكير.'],
+['results','تحسين نتائج المتعلمين','متابعة مستوى الطالبات وتقديم الخطط العلاجية والإثرائية ورصد التحسّن.'],
+['plan','إعداد وتنفيذ خطة التعلم','إعداد توزيع المنهج والخطط الأسبوعية وتحضير الدروس وتنفيذها.'],
+['tech','توظيف تقنيات ووسائل التعلم المناسبة','توظيف التقنية والمنصات الإلكترونية والوسائل التعليمية في التدريس والتقويم.'],
+['env','تهيئة البيئة التعليمية','تهيئة بيئة صفية آمنة ومحفّزة، والاهتمام بالتعزيز والتحفيز.'],
+['class','الإدارة الصفية','ضبط الصف وإدارة الوقت وتنظيم العمل الجماعي.'],
+['analysis','تحليل نتائج المتعلمين وتشخيص مستوياتهم','تحليل نتائج الاختبارات وتشخيص مستويات الطالبات وبناء القرارات عليها.'],
+['assess','تنوع أساليب التقويم','استخدام أدوات تقويم متنوعة: قبلي وتكويني وختامي، وإلكتروني وورقي.'],
+['awards','الشهادات والشكر','شهادات الشكر والتقدير والدورات، وآراء المستفيدين.']];
+/* ---- storage (IndexedDB, this device) ---- */
+let db=null;const dbp=new Promise(res=>{try{const r=indexedDB.open('nafs_portfolio',1);r.onupgradeneeded=()=>r.result.createObjectStore('ev',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const tx=(m)=>db.transaction('ev',m).objectStore('ev');
+const allEv=()=>new Promise(res=>{if(!db)return res([]);const q=tx('readonly').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])});
+const putEv=o=>new Promise(res=>{const q=tx('readwrite').add(o);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)});
+const delEv=id=>new Promise(res=>{const q=tx('readwrite').delete(id);q.onsuccess=q.onerror=()=>res()});
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function shrink(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res(null);im.src=fr.result};fr.readAsDataURL(file)})}
+/* ---- NAFS data ---- */
+const AR='٠١٢٣٤٥٦٧٨٩',en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);R.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+function stats(text){const recs=parseCSV(text).slice(1).map(r=>(r[1]||'').trim()).filter(Boolean);const res=[],notes=[];
+ for(const r of recs){const p=r.split(' | ');if(p[0]==='نتيجة'){const n=(p[1]||'').trim();const t=+((en(p[2]).match(/\d+/)||[])[0]);const s=parseInt(en(p[3]));if(!n||n==='زائر'||!t||isNaN(s))continue;res.push({n,t,s,l:(p[5]||'').trim()})}else if(p[0]==='ملاحظة'&&(p[1]==='comment'||p[1]==='opinion')&&p[3])notes.push({who:p[2],txt:p[3]})}
+ const best={};for(const x of res){const k=x.n+'|'+x.t;if(!best[k]||x.s>best[k].s)best[k]=x}const B=Object.values(best);if(!B.length)return null;
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;const tests=[];for(let t=1;t<=10;t++){const L=B.filter(x=>x.t===t).map(x=>x.s);if(L.length)tests.push([t,+mean(L).toFixed(1)])}
+ const LV=['ممتاز','جيد جداً','جيد','مقبول','ضعيف'];const lv=LV.map(l=>[l,B.filter(x=>x.l===l).length]);
+ return{students:new Set(B.map(x=>x.n)).size,done:B.length,avg:+mean(B.map(x=>x.s)).toFixed(1),pct:Math.round(lv[0][1]*100/B.length),tests,lv,notes:notes.slice(-3).reverse()}}
+/* ---- built-in evidence (real, from the platform) ---- */
+function builtin(id,st){
+ const kp=st?`<div class="kp"><div><b>${st.students}</b><span>طالبة متدرّبة</span></div><div><b>${st.avg}/20</b><span>متوسط الدرجات</span></div><div><b>${st.pct}٪</b><span>نتائج ممتازة</span></div></div>`:'';
+ const bars=(rows,max,suf='')=>`<div class="bars">${rows.map(([l,v])=>`<div class="row"><span>${l}</span><div class="track"><i style="width:${v/max*100}%"></i></div><b>${v}${suf}</b></div>`).join('')}</div>`;
+ if(id==='tech')return `<div class="card"><b>منصة «نافس العلوم» الإلكترونية</b><br>منصة تدريبية لطالبات الثالث المتوسط تضم ١٠ اختبارات (٣٢٠ سؤالًا) تحاكي الاختبارات الوطنية، بتصحيح فوري ولوحة متابعة للمعلمة والإدارة.<br><a href="index.html">فتح المنصة</a></div>${kp}`;
+ if(id==='results')return st?`<div class="card"><b>نتائج الطالبات في منصة نافس العلوم</b> (تتحدث تلقائيًا)</div>${kp}${bars(st.tests.map(([t,a])=>['اختبار '+t,a]),20)}`:'';
+ if(id==='analysis')return `<div class="card"><b>التقرير التلقائي لتحليل النتائج</b><br>تقرير يحلّل نتائج الطالبات ومستوياتهن ويقترح التوصيات العلاجية. <a href="report-print.html">فتح التقرير</a></div>${st?bars(st.lv,Math.max(...st.lv.map(x=>x[1]),1)):''}`;
+ if(id==='assess')return `<div class="card"><b>التقويم الإلكتروني</b><br>اختبارات إلكترونية بنمط نافس مع تغذية راجعة فورية، إلى جانب أدوات التقويم الصفية.</div>`;
+ if(id==='awards'&&st&&st.notes.length)return `<div class="card"><b>من آراء المستفيدات في المنصة</b></div>${st.notes.map(x=>`<blockquote>«${esc(x.txt)}»<cite>${esc(x.who||'')}</cite></blockquote>`).join('')}`;
+ return '';}
+const CV=[['الاسم','أ. نورة القحطاني'],['التخصص','العلوم'],['المرحلة','المتوسطة — الصف الثالث المتوسط'],['المدرسة','المتوسطة ١٦٧'],['المؤهل العلمي',''],['سنوات الخبرة',''],['الدورات التدريبية',''],['البريد الإلكتروني','']];
+let pg=0;const page=(id,inner,head=true)=>{pg++;return `<section class="page${id==='cover'?' cover':''}" id="${id}">${head?`<div class="ph">${LOGO}<span>ملف إنجاز المعلمة</span></div>`:''}<div class="in">${inner}</div><div class="pf">${pg}</div></section>`};
+async function render(st){
+ await dbp;const EV=await allEv();const cnt=id=>EV.filter(e=>e.sec===id).length;
+ const cv=LS.get('pf_cv',{});const year=new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{year:'numeric'});
+ pg=0;let H='';
+ H+=page('cover',`${LOGO}<p class="kicker">العام الدراسي ١٤٤٧–١٤٤٨هـ</p><h1>ملف إنجاز المعلمة</h1><p class="tname">أ. نورة القحطاني</p><p class="kicker">معلمة العلوم</p>
+ <div class="facts"><div>المدرسة: <b>المتوسطة ١٦٧</b></div><div>المادة: <b>العلوم</b></div><div>المرحلة: <b>الثالث المتوسط</b></div><div>مديرة المدرسة: <b>أ. ريم البيشي</b></div></div>`,false);
+ H+=page('menu',`<h2>أقسام الملف</h2><p class="sub noprint">اضغطي على أي قسم لفتحه</p><div class="menu">${S.map((s,i)=>`<a href="#${s[0]}"><span class="ic">${i+1}</span><span>${s[1]}</span>${(cnt(s[0])||builtin(s[0],st))?`<span class="cnt">${cnt(s[0])+(builtin(s[0],st)?1:0)}</span>`:''}</a>`).join('')}</div>`);
+ S.forEach(([id,t,d],i)=>{
+  let body=`<h2>${i+1}. ${t}</h2><p class="desc">${d}</p>`;
+  if(id==='cv')body+=`<table class="cv">${CV.map(([k,v],j)=>`<tr><th>${k}</th><td contenteditable="true" data-k="${j}">${esc(cv[j]??v)}</td></tr>`).join('')}</table><p class="sub noprint" style="margin-top:8px">اضغطي على أي خانة لتعديلها، وتُحفظ تلقائيًا.</p>`;
+  const bi=builtin(id,st);if(bi)body+=bi;
+  const mine=EV.filter(e=>e.sec===id);
+  if(mine.length)body+=`<div class="ev">${mine.map(e=>`<figure>${e.img?`<img src="${e.img}" alt="">`:''}<figcaption>${esc(e.cap||'')}</figcaption><button class="del noprint" data-del="${e.id}">حذف</button></figure>`).join('')}</div>`;
+  else if(!bi&&id!=='cv')body+=`<div class="empty">لم تُضف شواهد بعد</div>`;
+  if(id!=='cv')body+=`<div class="add noprint"><input type="text" placeholder="وصف الشاهد (اختياري)" id="cap_${id}"><label>📷 إضافة صورة شاهد<input type="file" accept="image/*" multiple hidden data-sec="${id}"></label><button data-note="${id}">إضافة نص فقط</button></div>`;
+  H+=page(id,body)});
+ document.getElementById('R').innerHTML=H+'<div class="navbar noprint" id="nv"><button id="pv">السابق</button><button class="home" id="hm">الأقسام</button><button id="nx">التالي</button></div>';
+ const R=document.getElementById('R');
+ R.querySelectorAll('td[contenteditable]').forEach(td=>td.addEventListener('input',()=>{const c=LS.get('pf_cv',{});c[td.dataset.k]=td.textContent;LS.set('pf_cv',c)}));
+ R.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener('change',async()=>{if(!db){alertBox('الحفظ غير متاح في هذا المتصفح');return}const sec=inp.dataset.sec,cap=document.getElementById('cap_'+sec).value.trim();for(const f of inp.files){const img=await shrink(f);if(img)await putEv({sec,img,cap,ts:Date.now()})}render(st)}));
+ R.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',async()=>{const sec=b.dataset.note,cap=document.getElementById('cap_'+sec).value.trim();if(!cap||!db)return;await putEv({sec,cap,ts:Date.now()});render(st)}));
+ R.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{await delEv(+b.dataset.del);render(st)}));
+ const P=[...document.querySelectorAll('.page')];document.body.classList.add('routed');const nv=document.getElementById('nv');
+ const go=()=>{const id=location.hash.slice(1);const i=P.findIndex(p=>p.id===id);if(i<0){P.forEach(p=>p.classList.toggle('show',p.id==='cover'||p.id==='menu'));nv.classList.remove('show')}else{P.forEach((p,k)=>p.classList.toggle('show',k===i));nv.classList.add('show');pv.disabled=i===0;nx.disabled=i===P.length-1;pv.onclick=()=>location.hash=P[i-1].id;nx.onclick=()=>location.hash=P[i+1].id}window.scrollTo(0,0)};
+ const pv=document.getElementById('pv'),nx=document.getElementById('nx');document.getElementById('hm').onclick=()=>{location.hash='menu'};
+ window.onhashchange=go;go();
+}
+function alertBox(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#c8473b;color:#fff;padding:12px 18px;border-radius:10px;z-index:9';document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+render(null);
+fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const st=t?stats(t):null;if(st)render(st)}).catch(()=>{});
+}</script></body></html>
