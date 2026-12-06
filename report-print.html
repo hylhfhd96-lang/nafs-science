@@ -26,6 +26,11 @@ p{margin:0 0 10px;font-size:16px;line-height:1.85;text-align:justify}
 @media print{body{background:#fff}.page{margin:0;box-shadow:none;width:210mm;height:297mm;aspect-ratio:auto;page-break-after:always;break-after:page}.noprint{display:none!important}}
 @page{size:A4;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:Mushref;src:url(fonts/ali-musharraf.ttf) format("truetype");font-display:swap}
+@font-face{font-family:TajawalBlack;src:url(fonts/tajawal-black.ttf) format("truetype");font-weight:900;font-display:swap}
+h2,.cover h1,.brand,.thanks .basmala{font-family:Mushref,Cairo,serif!important;font-weight:400!important}
+h2{font-size:58px!important;line-height:1.5!important}.cover h1{font-size:clamp(46px,7vw,66px)!important;line-height:1.7!important;margin:10px 0 18px!important}.cover .tag{margin-top:6px}.brand{font-size:clamp(52px,8vw,78px)!important;line-height:1.5!important}.thanks .basmala{font-size:40px!important}
+.k b,.medal,td.n,.menu .ic,.menu a,.navbar button,.btn,th,.seal,.pf,.facts b,.sign b,h3{font-family:TajawalBlack,Cairo,sans-serif}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="orn" viewBox="0 0 54 54"><path d="M4 50V20C4 10 10 4 20 4h30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 50V24c0-8 6-14 14-14h26" fill="none" stroke="#0b6b45" stroke-width="1.4"/><circle cx="20" cy="20" r="4.5" fill="currentColor"/><path d="M20 9l3 8-3 3-3-3z M9 20l8-3 3 3-3 3z" fill="#0b6b45"/></symbol></svg>
 </head><body>
@@ -92,7 +97,7 @@ ul.goals{padding-inline-start:22px}ul.goals li{margin:4px 0;font-size:16px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
-function lbl(text,color,size,bold){const c=document.createElement('canvas');const f=(bold?'800 ':'500 ')+size+'px Cairo, sans-serif';const x=c.getContext('2d');x.font=f;const w=Math.ceil(x.measureText(text).width)+24,h=size+22;c.width=w*2;c.height=h*2;x.scale(2,2);x.font=f;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,w/2,h/2+1);const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/90,h/90,1);sp.renderOrder=5;return sp}
+function lbl(text,color,size,bold){const c=document.createElement('canvas');const f=(bold?'800 ':'500 ')+size+'px TajawalBlack, Cairo, sans-serif';const x=c.getContext('2d');x.font=f;const w=Math.ceil(x.measureText(text).width)+24,h=size+22;c.width=w*2;c.height=h*2;x.scale(2,2);x.font=f;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,w/2,h/2+1);const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/90,h/90,1);sp.renderOrder=5;return sp}
 window.make3D=function(el,data,max,shape){
  try{const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});if(!R.getContext())throw 0;
  el.classList.add('on');el.appendChild(R.domElement);const h=document.createElement('div');h.className='hint';h.textContent='اسحبي لتدوير المجسمات';el.appendChild(h);
@@ -218,5 +223,5 @@ function build(text){
   make3D(document.getElementById('g2'),lv.map(([l,n])=>({v:n,t:n,l,c:LC[l]})),Math.max(...lv.map(x=>x[1]),1),'cube');
  }
 }
-fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(build).catch(e=>{console.log(e);document.getElementById('state').textContent='تعذّر تحميل البيانات، تأكدي من الاتصال ثم حدّثي الصفحة.'});
+fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>document.fonts.load('40px TajawalBlack').catch(()=>0).then(()=>t)).then(build).catch(e=>{console.log(e);document.getElementById('state').textContent='تعذّر تحميل البيانات، تأكدي من الاتصال ثم حدّثي الصفحة.'});
 }</script></body></html>

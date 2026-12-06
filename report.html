@@ -149,10 +149,16 @@ ol.rc{padding-inline-start:22px;margin:0}ol.rc li{margin:8px 0;font-size:16.5px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}
 </style>
 <div class="wrap"><div class="band reveal" id="thanks"><p>شكرًا لكم على وقتكم وحسن اطلاعكم. شكرًا لإدارة المدرسة ممثلةً في الأستاذة ريم البيشي، ولمعلمة المادة الأستاذة نورة القحطاني على جهودها، ولطالباتنا على جدّهن وتفاعلهن، وأسأل الله أن يبارك في الجهود ويوفق الجميع.</p><b class="tag">ويبقى العلم نورًا</b></div></div>
-<div class="bands"></div><footer>تقرير منصة نافس العلوم — المتوسطة ١٦٧</footer><script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+<style>@font-face{font-family:Mushref;src:url(fonts/ali-musharraf.ttf) format("truetype");font-display:swap}
+@font-face{font-family:TajawalBlack;src:url(fonts/tajawal-black.ttf) format("truetype");font-weight:900;font-display:swap}
+#intro .txt h1,.hero h1,h2.sec,#md h3{font-family:Mushref,Cairo,serif;font-weight:400;letter-spacing:0}
+.hero h1{font-size:clamp(60px,11vw,120px);line-height:1.9;margin:0;padding:0 .2em}#intro .txt h1{font-size:clamp(52px,10vw,96px);line-height:1.8;margin:0 0 10px}h2.sec{font-size:clamp(42px,6.5vw,64px);line-height:1.7;margin:0}#md h3{font-size:clamp(34px,5vw,46px);line-height:1.6}
+.card h3,.cta,.open,#go,.eyebrow,.chip,.nav a,.band b.tag,.card .k,#md .k,.kp b,.node,.medal,td.n,.fb b,.tags span{font-family:TajawalBlack,Cairo,sans-serif}
+.it .node{font-family:TajawalBlack,Cairo,sans-serif;font-weight:900}
+</style><div class="bands"></div><footer>تقرير منصة نافس العلوم — المتوسطة ١٦٧</footer><script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 const scan=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));scan();window.__scan=scan;}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
-function lbl(text,color,size,bold){const c=document.createElement('canvas');const f=(bold?'800 ':'500 ')+size+'px Cairo, sans-serif';const x=c.getContext('2d');x.font=f;const w=Math.ceil(x.measureText(text).width)+24,h=size+22;c.width=w*2;c.height=h*2;x.scale(2,2);x.font=f;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,w/2,h/2+1);const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/90,h/90,1);sp.renderOrder=5;return sp}
+function lbl(text,color,size,bold){const c=document.createElement('canvas');const f=(bold?'800 ':'500 ')+size+'px TajawalBlack, Cairo, sans-serif';const x=c.getContext('2d');x.font=f;const w=Math.ceil(x.measureText(text).width)+24,h=size+22;c.width=w*2;c.height=h*2;x.scale(2,2);x.font=f;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,w/2,h/2+1);const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/90,h/90,1);sp.renderOrder=5;return sp}
 window.make3D=function(el,data,max,shape){
  try{const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});if(!R.getContext())throw 0;
  el.classList.add('on');el.appendChild(R.domElement);const h=document.createElement('div');h.className='hint';h.textContent='اسحبي لتدوير المجسمات';el.appendChild(h);
@@ -232,6 +238,6 @@ function build(text){const st=stats(text);const R=document.getElementById('R');i
    if(g==='g1')make3D(el,st.tests.map(([t,n,a])=>({v:a,t:a,l:'الاختبار '+t,s:n+' طالبة',c:t===hi[0]?0xf2b51c:0x1f5266})),20,'cyl');
    else{const LC={'ممتاز':0xf2b51c,'جيد جداً':0x1f5266,'جيد':0x3d8fb3,'مقبول':0x8cc4da,'ضعيف':0xd9534f};make3D(el,st.lv.map(([l,n])=>({v:n,t:n,l,c:LC[l]})),Math.max(...st.lv.map(x=>x[1]),1),'cube')}}});
 }
-fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(build).catch(()=>{document.getElementById('R').innerHTML='<p class="lead">تعذّر تحميل البيانات، تأكدي من الاتصال ثم حدّثي الصفحة.</p>'});
+fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>document.fonts.load('40px TajawalBlack').catch(()=>0).then(()=>t)).then(build).catch(()=>{document.getElementById('R').innerHTML='<p class="lead">تعذّر تحميل البيانات، تأكدي من الاتصال ثم حدّثي الصفحة.</p>'});
 
 }</script></body></html>
