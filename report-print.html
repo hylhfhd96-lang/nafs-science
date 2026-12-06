@@ -206,7 +206,7 @@ function build(text){
  <p>نسأل الله أن يبارك في الجهود، وأن يكتب لطالباتنا التوفيق والنجاح، والحمد لله رب العالمين.</p>
  <div class="sign"><div>معلمة المادة<b>أ. نورة القحطاني</b><span>التوقيع</span></div><div>وكيلة الشؤون التعليمية<b>&nbsp;</b><span>التوقيع</span></div><div>مديرة المدرسة<b>أ. ريم البيشي</b><span>التوقيع</span></div></div>`);
  document.getElementById('R').innerHTML=H+'<div class="navbar noprint" id="nv"><button id="pv">السابق</button><button class="home" id="hm">الفهرس</button><button id="nx">التالي</button></div>';
- const P=[...document.querySelectorAll('.page')];document.body.classList.add('routed');
+ const P=[...document.querySelectorAll('.page')];document.body.classList.add('routed');if(location.hash==='#pdf'){setTimeout(()=>{try{window.print()}catch(e){}},2500)}
  const nv=document.getElementById('nv');
  const go=()=>{const id=location.hash.slice(1);let i=P.findIndex(p=>p.id===id);if(i<0){P.forEach(p=>p.classList.toggle('show',p.id==='cover'||p.id==='toc'));nv.classList.remove('show')}else{P.forEach((p,k)=>p.classList.toggle('show',k===i));nv.classList.add('show');document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===P.length-1;document.getElementById('pv').onclick=()=>location.hash=P[i-1].id;document.getElementById('nx').onclick=()=>location.hash=P[i+1].id}
   window.scrollTo(0,0);setTimeout(()=>dispatchEvent(new Event('resize')),50)};

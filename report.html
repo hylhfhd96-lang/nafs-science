@@ -7,7 +7,7 @@
    PICTURE: hanging bulb on deep blue intro, then a golden winding path of glowing bulbs
    COLOUR and TYPE: royal blue intro, cream page, sunflower bulbs, indigo thanks band; Cairo
    LAYOUT: intro curtain, hero, vision cards, winding timeline, thanks band */
-:root{--blue:#1747c9;--blue2:#0c2a85;--ink:#1d2340;--mute:#6b7190;--cream:#faf8f3;--sun:#f6c544;--sun2:#e9a91a;--line:#ece7da;--indigo:#3b2fc0}
+:root{--blue:#1a6688;--blue2:#0b2a3a;--ink:#1d2340;--mute:#6b7190;--cream:#fbfaf6;--sun:#f6c544;--sun2:#e9a91a;--line:#ece7da;--indigo:#1f5266}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font:16px/1.8 Cairo,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip}
@@ -22,9 +22,21 @@ h2.sec{font-size:clamp(26px,4vw,38px);line-height:1.2;text-align:center;margin:0
 .pend b{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c9,var(--sun) 55%,var(--sun2));box-shadow:0 0 0 8px rgba(246,197,68,.18),0 0 40px 12px rgba(246,197,68,.35);display:grid;place-items:center;font-weight:900;color:#6b4b00;font-size:18px}
 section.blk{padding:clamp(50px,7vw,90px) 0}
 </style>
+<style>
+.tdeco{position:absolute;top:61px;inset-inline:0;height:0;pointer-events:none;z-index:0}
+.tdeco .dl{position:absolute;top:0;left:0;width:min(470px,42vw);opacity:.9;-webkit-mask-image:linear-gradient(135deg,#000 55%,transparent 90%);mask-image:linear-gradient(135deg,#000 55%,transparent 90%)}
+.tdeco .mc{position:absolute;top:14px;right:max(3vw,10px);width:min(170px,26vw)}
+.hero{position:relative;z-index:1;padding-top:clamp(70px,9vw,40px)}
+body{position:relative}
+.bands{position:relative;height:clamp(110px,16vw,200px);margin-top:20px}
+.bands::before{content:"";position:absolute;inset:0;background:#1f5266;clip-path:polygon(32% 82%,100% 0,100% 100%,0 100%,0 100%)}
+.bands::after{content:"";position:absolute;inset:0;background:#0b2a3a;clip-path:polygon(0 30%,19% 0,38% 100%,0 100%)}
+footer{background:#0b2a3a;color:#cfe3ec!important;padding:14px 0 26px!important}
+@media(max-width:600px){.tdeco .mc{width:92px}.tdeco .dl{width:52vw}.hero{padding-top:90px}}
+</style>
 </head><body>
 <style>
-#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 10%,#2d63f0,var(--blue) 40%,var(--blue2));color:#fff;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 10%,#2a7fa3,#1f5266 40%,#0b2a3a);color:#fff;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1)}
 #intro.gone{transform:translateY(-100%)}
 #intro .doodle{position:absolute;inset:0;opacity:.12;background-image:inherit}
 #intro .cord{width:2px;height:22vh;background:rgba(255,255,255,.7)}
@@ -42,7 +54,7 @@ section.blk{padding:clamp(50px,7vw,90px) 0}
 #intro button{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:40px;padding:12px 34px;min-height:48px;background:var(--sun);color:#3d2a00;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #intro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
-<div id="intro" role="dialog" aria-label="بداية"><div class="cord"></div>
+<div id="intro" role="dialog" aria-label="بداية"><img src="moe-circle.png" alt="وزارة التعليم" style="position:absolute;top:16px;right:16px;width:min(130px,24vw)"><div class="cord"></div>
 <svg class="bulb" viewBox="0 0 84 120"><rect x="31" y="0" width="22" height="20" rx="4" fill="#cfd6ea"/><path d="M30 8h24M30 14h24" stroke="#8b94b3" stroke-width="2"/><path class="glass" d="M42 22c-20 0-34 15-34 34 0 14 8 22 14 30 4 6 6 12 6 18h28c0-6 2-12 6-18 6-8 14-16 14-30 0-19-14-34-34-34z"/></svg>
 <div class="cone"></div><svg class="brain" viewBox="0 0 120 90" width="120" height="90"><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"><path d="M58 12c-8-8-24-6-28 4-10 0-16 10-12 18-8 6-6 20 4 22 0 10 12 16 20 10 6 6 16 4 16-4z"/><path d="M62 12c8-8 24-6 28 4 10 0 16 10 12 18 8 6 6 20-4 22 0 10-12 16-20 10-6 6-16 4-16-4z"/><path d="M60 10v58M38 30c6 2 8 8 6 14M82 30c-6 2-8 8-6 14M30 50c6-2 12 0 14 6M90 50c-6-2-12 0-14 6"/></g></svg>
 <div class="txt"><small>رحلة استطلاعية لإنجازات وإضاءات</small><h1>تقرير نافس العلوم</h1><button id="go">ابدأ الرحلة</button></div></div>
@@ -51,27 +63,27 @@ let seen=false;try{seen=sessionStorage.getItem('rp_intro2')==='1'}catch(e){}
 if(seen||location.hash){I.remove()}else{document.body.style.overflow='hidden';setTimeout(()=>I.classList.add('lit'),red?0:700);
 document.getElementById('go').onclick=()=>{I.classList.add('gone');document.body.style.overflow='';try{sessionStorage.setItem('rp_intro2','1')}catch(e){}setTimeout(()=>I.remove(),1000)}}}</script>
 <style>
-.nav{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:6px;min-height:60px}
-.nav img{height:40px;width:auto;margin-inline-end:auto}
+.nav img{height:40px;width:auto}
 .nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:20px}
 .nav a:hover{background:#f1ead7}
 </style>
-<nav class="nav"><div class="wrap"><img src="logo-nafs.png" alt="نافس"><div class="links"><a href="#vision">الرؤية</a><a href="#lights">الإضاءات</a><a href="#thanks">شكر وتقدير</a><a href="report-print.html">النسخة المطبوعة</a></div></div></nav>
+<nav class="nav"><div class="wrap"><img src="logo-nafs.png" alt="نافس"><img src="logo-moe.png" alt="وزارة التعليم" style="height:34px;margin-inline-end:auto"><div class="links"><a href="#vision">الرؤية</a><a href="#lights">الإضاءات</a><a href="#thanks">شكر وتقدير</a><a href="report-print.html">النسخة المطبوعة</a></div></div></nav>
 <style>
 .hero{text-align:center;padding:30px 0 70px}
 .hero .chip{display:inline-block;margin-top:8px;background:#fff6d6;color:#8a6200;font-weight:800;font-size:14px;padding:3px 14px;border-radius:20px}
-.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.2;margin:10px 0 6px;font-weight:900;background:linear-gradient(90deg,#3b2fc0,#1747c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.2;margin:10px 0 6px;font-weight:900;background:linear-gradient(90deg,#0b2a3a,#1a7fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:var(--mute);font-size:clamp(16px,2.2vw,19px);margin:0 auto 18px;max-width:640px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
 .tags span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14px;font-weight:600}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:12px 28px;border-radius:40px;min-height:48px;box-shadow:0 10px 26px rgba(23,71,201,.3)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:12px 28px;border-radius:40px;min-height:48px;box-shadow:0 10px 26px rgba(26,102,136,.3)}
 .cta.alt{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
 </style>
-<header class="hero wrap" id="top"><div class="pend"><i></i><b></b></div><span class="chip">العلوم</span>
+<div class="tdeco"><img class="dl" src="bg-decor.jpg" alt=""><img class="mc" src="moe-circle.png" alt="وزارة التعليم"></div><header class="hero wrap" id="top"><div class="pend"><i></i><b></b></div><span class="chip">العلوم</span>
 <h1>تقرير نافس العلوم</h1><p class="sub">تقرير نتائج طالبات الثالث المتوسط في منصة نافس العلوم — المتوسطة ١٦٧</p><div class="tags"><span>معلمة المادة: أ. نورة القحطاني</span><span>مديرة المدرسة: أ. ريم البيشي</span><span id="asof">…</span></div>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="cta" href="#lights">استعراض الإضاءات ←</a><a class="cta alt" href="#vision">الرؤية والهدف</a></div></header>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="cta" href="#lights">استعراض الإضاءات ←</a><a class="cta alt" href="report-print.html#pdf">نسخة PDF ⬇</a></div></header>
 <style>
 .vcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .vc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px 24px;text-align:center;box-shadow:0 12px 30px rgba(60,50,20,.06);overflow:hidden}
@@ -131,13 +143,13 @@ ol.rc{padding-inline-start:22px;margin:0}ol.rc li{margin:8px 0;font-size:16.5px}
 <section class="blk wrap" id="lights"><div class="pend"><i></i><b>✦</b></div><span class="eyebrow">والإضاءة مستمرة</span><h2 class="sec">إضاءات التقرير</h2><p class="lead">اضغطي «افتح سجلّ البند» لعرض تفاصيل كل إضاءة — الأرقام تتحدّث تلقائيًا</p><div id="R"><p class="lead">جارٍ تحميل أحدث النتائج…</p></div></section>
 <div id="md" role="dialog" aria-modal="true"><div class="sheet"><button class="x" aria-label="إغلاق">×</button><div id="mdb"></div></div></div>
 <style>
-.band{margin:30px auto 70px;max-width:1000px;border-radius:28px;padding:clamp(28px,5vw,46px);text-align:center;color:#fff;background:radial-gradient(ellipse at 20% 0,#6a5cf0,transparent 60%),linear-gradient(120deg,#2a1fa8,var(--indigo) 50%,#5a35d6);box-shadow:0 20px 50px rgba(59,47,192,.35)}
+.band{margin:30px auto 70px;max-width:1000px;border-radius:28px;padding:clamp(28px,5vw,46px);text-align:center;color:#fff;background:radial-gradient(ellipse at 15% 0,#3d9cc2,transparent 60%),linear-gradient(120deg,#0b2a3a,#1f5266 55%,#2a7fa3);box-shadow:0 20px 50px rgba(11,42,58,.35)}
 .band p{margin:0 auto 12px;max-width:720px;font-size:clamp(16px,2.3vw,19px);line-height:1.9}
 .band b.tag{display:inline-block;background:var(--sun);color:#3d2a00;border-radius:30px;padding:6px 22px;font-size:17px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}
 </style>
 <div class="wrap"><div class="band reveal" id="thanks"><p>شكرًا لكم على وقتكم وحسن اطلاعكم. شكرًا لإدارة المدرسة ممثلةً في الأستاذة ريم البيشي، ولمعلمة المادة الأستاذة نورة القحطاني على جهودها، ولطالباتنا على جدّهن وتفاعلهن، وأسأل الله أن يبارك في الجهود ويوفق الجميع.</p><b class="tag">ويبقى العلم نورًا</b></div></div>
-<footer>تقرير منصة نافس العلوم — المتوسطة ١٦٧</footer><script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+<div class="bands"></div><footer>تقرير منصة نافس العلوم — المتوسطة ١٦٧</footer><script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 const scan=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));scan();window.__scan=scan;}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
 function lbl(text,color,size,bold){const c=document.createElement('canvas');const f=(bold?'800 ':'500 ')+size+'px Cairo, sans-serif';const x=c.getContext('2d');x.font=f;const w=Math.ceil(x.measureText(text).width)+24,h=size+22;c.width=w*2;c.height=h*2;x.scale(2,2);x.font=f;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(text,w/2,h/2+1);const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/90,h/90,1);sp.renderOrder=5;return sp}
@@ -217,8 +229,8 @@ function build(text){const st=stats(text);const R=document.getElementById('R');i
  md.querySelector('.x').onclick=close;md.onclick=e=>{if(e.target===md)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  R.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,[t,,h,g]=I[i];mdb.innerHTML=`<span class="k">الإضاءة ${i+1}</span><h3>${t}</h3>${h}`;md.classList.add('on');document.body.style.overflow='hidden';
   if(g&&window.make3D&&window.THREE){const el=document.getElementById(g);
-   if(g==='g1')make3D(el,st.tests.map(([t,n,a])=>({v:a,t:a,l:'الاختبار '+t,s:n+' طالبة',c:t===hi[0]?0xf2b51c:0x1747c9})),20,'cyl');
-   else{const LC={'ممتاز':0xf2b51c,'جيد جداً':0x1747c9,'جيد':0x4a78e0,'مقبول':0x8fb0f0,'ضعيف':0xd9534f};make3D(el,st.lv.map(([l,n])=>({v:n,t:n,l,c:LC[l]})),Math.max(...st.lv.map(x=>x[1]),1),'cube')}}});
+   if(g==='g1')make3D(el,st.tests.map(([t,n,a])=>({v:a,t:a,l:'الاختبار '+t,s:n+' طالبة',c:t===hi[0]?0xf2b51c:0x1f5266})),20,'cyl');
+   else{const LC={'ممتاز':0xf2b51c,'جيد جداً':0x1f5266,'جيد':0x3d8fb3,'مقبول':0x8cc4da,'ضعيف':0xd9534f};make3D(el,st.lv.map(([l,n])=>({v:n,t:n,l,c:LC[l]})),Math.max(...st.lv.map(x=>x[1]),1),'cube')}}});
 }
 fetch(CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(build).catch(()=>{document.getElementById('R').innerHTML='<p class="lead">تعذّر تحميل البيانات، تأكدي من الاتصال ثم حدّثي الصفحة.</p>'});
 
