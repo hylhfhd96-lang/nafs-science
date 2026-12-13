@@ -139,6 +139,7 @@ ol.rc{padding-inline-start:22px;margin:0}ol.rc li{margin:8px 0;font-size:16.5px}
 #md .x{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:22px;cursor:pointer}
 #md .k{color:var(--sun2);font-weight:800;font-size:14px}#md h3{margin:2px 0 14px;font-size:clamp(22px,3vw,28px);color:var(--blue2)}
 #md p{font-size:16.5px;text-align:justify;margin:0 0 10px}
+table.gt{font-size:14px;min-width:560px}table.gt th,table.gt td{padding:7px 5px;text-align:center}table.gt td.nm{text-align:start;white-space:nowrap}table.gt td.hi{color:#0b7a4b;font-weight:800}table.gt td.lo{color:#c8473b;font-weight:800}table.gt td.na{color:#aab}table.gt td.av{font-weight:900;color:var(--blue)}
 </style>
 <section class="blk wrap" id="lights"><div class="pend"><i></i><b>✦</b></div><span class="eyebrow">والإضاءة مستمرة</span><h2 class="sec">إضاءات التقرير</h2><p class="lead">اضغطي «افتح سجلّ البند» لعرض تفاصيل كل إضاءة — الأرقام تتحدّث تلقائيًا</p><div id="R"><p class="lead">جارٍ تحميل أحدث النتائج…</p></div></section>
 <div id="md" role="dialog" aria-modal="true"><div class="sheet"><button class="x" aria-label="إغلاق">×</button><div id="mdb"></div></div></div>
@@ -209,7 +210,7 @@ const AR='٠١٢٣٤٥٦٧٨٩',en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf
 function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);R.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 const LV=['ممتاز','جيد جداً','جيد','مقبول','ضعيف'];
 function stats(text){const recs=parseCSV(text).slice(1).map(r=>(r[1]||'').trim()).filter(Boolean);let stuIn=0,guest=0;const res=[],notes=[];
- for(const r of recs){const p=r.split(' | ');if(p[0]==='دخول'){if(p[1]==='زائرة')guest++;else if(p[1]==='طالبة')stuIn++}else if(p[0]==='نتيجة'){const n=(p[1]||'').trim();const t=+((en(p[2]).match(/\d+/)||[])[0]);const s=parseInt(en(p[3]));if(!n||n==='زائر'||!t||isNaN(s))continue;res.push({n,t,s,l:(p[5]||'').trim()})}else if(p[0]==='ملاحظة'&&(p[1]==='comment'||p[1]==='opinion')&&p[3])notes.push({who:p[2],txt:p[3]})}
+ for(const r of recs){const p=r.split(' | ');if(p[0]==='دخول'){if(p[1]==='زائرة')guest++;else if(p[1]==='طالبة')stuIn++}else if(p[0]==='نتيجة'){const n=(p[1]||'').trim();const t=+((en(p[2]).match(/\d+/)||[])[0]);const s=parseInt(en(p[3]));if(!n||n==='زائر'||!/[؀-ۿA-Za-z]/.test(n)||!t||isNaN(s))continue;res.push({n,t,s,l:(p[5]||'').trim()})}else if(p[0]==='ملاحظة'&&(p[1]==='comment'||p[1]==='opinion')&&p[3])notes.push({who:p[2],txt:p[3]})}
  const best={};for(const x of res){const k=x.n+'|'+x.t;if(!best[k]||x.s>best[k].s)best[k]=x}const B=Object.values(best);if(!B.length)return null;
  const names=[...new Set(B.map(x=>x.n))],mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
  const tests=[];for(let t=1;t<=10;t++){const L=B.filter(x=>x.t===t).map(x=>x.s);if(L.length)tests.push([t,L.length,+mean(L).toFixed(1)])}
@@ -217,8 +218,9 @@ function stats(text){const recs=parseCSV(text).slice(1).map(r=>(r[1]||'').trim()
  const clean=n=>n.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
  const need=Math.max(1,Math.ceil(Object.keys(B.reduce((o,x)=>(o[x.t]=1,o),{})).length*0.6));const top=names.filter(n=>cnt[n]>=need).map(n=>[clean(n),sum[n]/cnt[n],cnt[n]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,10);
  const full=names.filter(n=>cnt[n]>=tests.length).length;
- return{students:names.length,done:B.length,avg:+mean(B.map(x=>x.s)).toFixed(1),pct:Math.round(lv[0][1]*100/B.length),weak:lv[4][1],tests,lv,top,full,stuIn,guest,notes:notes.slice(-4).reverse()}}
-const SYM=['H₂O','O₂','DNA','pH','e⁻','CO₂','λ','Fe'];
+ const grades=names.map(n=>{const s={};B.filter(x=>x.n===n).forEach(x=>s[x.t]=x.s);const v=Object.values(s);return{n:clean(n),s,a:v.reduce((x,y)=>x+y,0)/v.length}}).sort((a,b)=>a.n.localeCompare(b.n,'ar'));
+ return{grades,students:names.length,done:B.length,avg:+mean(B.map(x=>x.s)).toFixed(1),pct:Math.round(lv[0][1]*100/B.length),weak:lv[4][1],tests,lv,top,full,stuIn,guest,notes:notes.slice(-4).reverse()}}
+const SYM=['H₂O','O₂','DNA','pH','e⁻','CO₂','λ','Fe','Na'];
 function build(text){const st=stats(text);const R=document.getElementById('R');if(!st){R.innerHTML='<p class="lead">لا توجد نتائج بعد.</p>';return}
  const now=new Date(),greg=now.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'}),hij=now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'});
  document.getElementById('asof').textContent='حتى '+hij;
@@ -237,13 +239,14 @@ function build(text){const st=stats(text);const R=document.getElementById('R');i
  ['لوحة الشرف','الأعلى متوسطًا ممن أنجزن معظم الاختبارات.',`<table><thead><tr><th>#</th><th>الطالبة</th><th>الاختبارات</th><th style="text-align:left">المتوسط</th></tr></thead><tbody>${st.top.map(([n,v,c],i)=>`<tr><td><span class="medal">${i+1}</span></td><td>${esc(n)}</td><td>${c}</td><td class="n">${v.toFixed(1)}</td></tr>`).join('')}</tbody></table>`],
  ['آراء الطالبات','ما كتبته الطالبات والزائرات في المنصة.',st.notes.length?st.notes.map(x=>`<blockquote>«${esc(x.txt)}»<cite>${esc(x.who||'')}</cite></blockquote>`).join(''):'<p>لا توجد آراء بعد.</p>'],
  ['التوصيات',`${recs.length} توصيات مبنية على النتائج.`,`<ol class="rc">${recs.map(r=>`<li>${r}</li>`).join('')}</ol>`],
+ ['سجل درجات الطالبات',`درجات ${st.students} طالبة في كل اختبار، مع البحث بالاسم.`,`<input id="gq" type="search" placeholder="ابحثي باسم الطالبة…" style="width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px"><div style="overflow-x:auto"><table class="gt"><thead><tr><th>الطالبة</th>${st.tests.map(t=>`<th>${t[0]}</th>`).join('')}<th>المعدل</th></tr></thead><tbody>${st.grades.map(r=>`<tr data-n="${esc(r.n)}"><td class="nm">${esc(r.n)}</td>${st.tests.map(([t])=>`<td class="${r.s[t]==null?'na':r.s[t]>=18?'hi':r.s[t]<10?'lo':''}">${r.s[t]??'–'}</td>`).join('')}<td class="av">${r.a.toFixed(1)}</td></tr>`).join('')}</tbody></table></div><p style="font-size:13px;color:var(--mute)">– لم تؤدِّ الطالبة الاختبار · الأخضر 18 فأعلى · الأحمر أقل من 10</p>`],
  ['الخاتمة','خلاصة التقرير واعتماده.',`<p>تُظهر نتائج منصة «نافس العلوم» تفاعلًا ${st.students>=50?'واسعًا':'جيدًا'} من طالباتنا، إذ بلغت نسبة النتائج الممتازة <b>${st.pct}٪</b> وبلغ المتوسط العام <b>${st.avg} من 20</b>، وهو مؤشر ${st.avg>=16?'إيجابي':'يستدعي المتابعة'} على استعداد الطالبات للاختبارات الوطنية.</p><p>ونؤكد أهمية الاستمرار في التدريب، ومتابعة الطالبات اللواتي يحتجن إلى دعم، والاستفادة من هذه النتائج في التخطيط للدروس القادمة.</p><div class="sign"><div>معلمة المادة<b>أ. نورة القحطاني</b></div><div>مديرة المدرسة<b>أ. ريم البيشي</b></div></div>`]];
  R.innerHTML='<div class="tl">'+I.map(([t,d],i)=>`<div class="it reveal"><svg class="w" viewBox="0 0 120 170" preserveAspectRatio="none"><path d="${i%2?'M60 0 C 28 28, 28 57, 60 85 C 92 113, 92 142, 60 170':'M60 0 C 92 28, 92 57, 60 85 C 28 113, 28 142, 60 170'}" fill="none" stroke="#e9c46a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="node">${SYM[i%SYM.length]}<small>${i+1}</small></div><div class="card"><span class="k">الإضاءة ${i+1}</span><h3>${t}</h3><p>${d}</p><button class="open" data-i="${i}">افتح سجلّ البند ←</button></div></div>`).join('')+'</div>';
  window.__scan&&window.__scan();
  const md=document.getElementById('md'),mdb=document.getElementById('mdb');
  const close=()=>{md.classList.remove('on');document.body.style.overflow=''};
  md.querySelector('.x').onclick=close;md.onclick=e=>{if(e.target===md)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- R.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,[t,,h,g]=I[i];mdb.innerHTML=`<span class="k">الإضاءة ${i+1}</span><h3>${t}</h3>${h}`;md.classList.add('on');document.body.style.overflow='hidden';
+ R.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,[t,,h,g]=I[i];mdb.innerHTML=`<span class="k">الإضاءة ${i+1}</span><h3>${t}</h3>${h}`;md.classList.add('on');document.body.style.overflow='hidden';const gq=document.getElementById('gq');if(gq)gq.oninput=()=>{const q=gq.value.trim();mdb.querySelectorAll('tr[data-n]').forEach(tr=>tr.style.display=!q||tr.dataset.n.includes(q)?'':'none')};
   if(g&&window.make3D&&window.THREE){const el=document.getElementById(g);
    if(g==='g1')make3D(el,st.tests.map(([t,n,a])=>({v:a,t:a,l:'الاختبار '+t,s:n+' طالبة',c:t===hi[0]?0xf2b51c:0x1f5266})),20,'cyl');
    else{const LC={'ممتاز':0xf2b51c,'جيد جداً':0x1f5266,'جيد':0x3d8fb3,'مقبول':0x8cc4da,'ضعيف':0xd9534f};make3D(el,st.lv.map(([l,n])=>({v:n,t:n,l,c:LC[l]})),Math.max(...st.lv.map(x=>x[1]),1),'cube')}}});
