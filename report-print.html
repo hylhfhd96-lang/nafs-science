@@ -156,7 +156,7 @@ function build(text){
  const cnt={},sum={};for(const x of B){cnt[x.n]=(cnt[x.n]||0)+1;sum[x.n]=(sum[x.n]||0)+x.s}
  const full=names.filter(n=>cnt[n]>=tests.length).length;
  const clean=n=>n.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,'').trim();
- const top=names.map(n=>[clean(n),sum[n]/cnt[n],cnt[n]]).sort((a,b)=>b[2]-a[2]||b[1]-a[1]).slice(0,10);
+ const need=Math.max(1,Math.ceil(Object.keys(B.reduce((o,x)=>(o[x.t]=1,o),{})).length*0.6));const top=names.filter(n=>cnt[n]>=need).map(n=>[clean(n),sum[n]/cnt[n],cnt[n]]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,10);
  const hi=tests.reduce((a,b)=>b[2]>a[2]?b:a),lo=tests.reduce((a,b)=>b[2]<a[2]?b:a);
  const noRes=[];for(let t=1;t<=OPEN;t++)if(!tests.find(x=>x[0]===t))noRes.push(t);
  const now=new Date();
@@ -176,7 +176,7 @@ function build(text){
  pg=0;let H='';
  H+=page('cover',`<div class="cover"><div class="clogos">${LOGO}</div><p class="brand">نافس العلوم</p>
  <h1>تقرير نتائج التدريب على الاختبارات الوطنية (نافس)</h1><p class="tag">مادة العلوم — الصف الثالث المتوسط</p>
- <div class="seal">العام الدراسي<br>١٤٤٧–١٤٤٨هـ</div>
+ <div class="seal">العام الدراسي<br>١٤٤٨هـ</div>
  <div class="facts"><div>المدرسة: <b>المتوسطة ١٦٧</b></div><div>معلمة المادة: <b>أ. نورة القحطاني</b></div><div>مديرة المدرسة: <b>أ. ريم البيشي</b></div><div>التاريخ: <b>${hij}</b></div><div>الموافق: <b>${greg}</b></div></div></div>`,false);
  H+=page('thanks',`<div class="thanks"><p class="basmala">بسم الله الرحمن الرحيم</p><h2>شكر وتقدير</h2>
  <p>الحمد لله الذي بنعمته تتم الصالحات، والصلاة والسلام على نبينا محمد وعلى آله وصحبه أجمعين.</p>
@@ -201,7 +201,7 @@ function build(text){
  H+=page('levels',`<h2>توزيع المستويات والمشاركة</h2><p class="sub">عدد النتائج في كل مستوى من أصل ${B.length} نتيجة</p>
  <div class="g3d" id="g2"></div><div class="fb">${lv.map(([l,n])=>`<div class="c"><b>${n}</b><i style="height:${n/Math.max(...lv.map(x=>x[1]),1)*190}px"></i>${l}</div>`).join('')}</div>
  <h3>المشاركة في المنصة</h3>${(()=>{const E=[['دخول طالبات',stuIn],['دخول زائرات',guest],['اختبارات منجزة',B.length]];const m=Math.max(...E.map(e=>e[1]),1);return E.map(([l,n])=>`<div class="row"><span>${l}</span><div class="track"><i style="width:${n/m*100}%"></i></div><b>${n}</b></div>`).join('')})()}`);
- H+=page('honor',`<h2>لوحة الشرف وآراء الطالبات</h2><p class="sub">الأكثر إنجازًا للاختبارات ثم الأعلى متوسطًا</p>
+ H+=page('honor',`<h2>لوحة الشرف وآراء الطالبات</h2><p class="sub">الأعلى متوسطًا ممن أنجزن معظم الاختبارات</p>
  <table><thead><tr><th>#</th><th>الطالبة</th><th>الاختبارات</th><th style="text-align:left">المتوسط</th></tr></thead><tbody>${top.map(([n,v,c],i)=>`<tr><td><span class="medal">${i+1}</span></td><td>${esc(n)}</td><td>${c}</td><td class="n">${v.toFixed(1)}</td></tr>`).join('')}</tbody></table>
  <h3>من آراء المستفيدات</h3>${N.length?N.slice(0,1).map(x=>`<blockquote>«${esc(x.txt)}»<cite>${esc(x.who||'')}</cite></blockquote>`).join(''):'<p class="sub">لا توجد آراء بعد.</p>'}`);
  H+=page('rec',`<h2>التوصيات</h2><p class="sub">مبنية على نتائج هذا التقرير</p><ol class="rec">${recL.map(r=>`<li>${r}</li>`).join('')}</ol>`);
