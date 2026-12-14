@@ -33,6 +33,12 @@ h2{font-size:54px!important;line-height:1.3!important;padding-bottom:.2em!import
 .k b,.medal,td.n,.menu .ic,.menu a,.navbar button,.btn,th,.seal,.pf,.facts b,.sign b,h3{font-family:TajawalBlack,Cairo,sans-serif}
 table.gt{font-size:11.5px;margin-top:4px}table.gt th,table.gt td{padding:3.5px 3px;text-align:center;border-bottom:1px solid var(--line)}table.gt th{font-size:11px}table.gt td.nm{text-align:start;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 table.gt td.hi{color:#0b7a4b;font-weight:700}table.gt td.lo{color:#c8473b;font-weight:700}table.gt td.na{color:#aab}table.gt td.av{font-weight:800;color:var(--g)}
+.lvsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.lvsum div{border-radius:12px;padding:10px 6px;text-align:center;color:#fff}.lvsum b{display:block;font-size:26px;line-height:1.2;font-family:TajawalBlack,Cairo,sans-serif}.lvsum span{font-size:12px}
+table.ct{font-size:12.5px}table.ct th,table.ct td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}table.ct td.nm{text-align:start}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;color:#fff;font-size:11.5px;font-family:TajawalBlack,Cairo,sans-serif}
+.lvh{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.lvh i{width:14px;height:14px;border-radius:50%}.lvh b{font-size:20px;font-family:TajawalBlack,Cairo,sans-serif}.lvh span{color:var(--mute);font-size:14px}
+.crit{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.crit td,.crit th{border:1px solid var(--line);padding:6px;text-align:center}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="orn" viewBox="0 0 54 54"><path d="M4 50V20C4 10 10 4 20 4h30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 50V24c0-8 6-14 14-14h26" fill="none" stroke="#0b6b45" stroke-width="1.4"/><circle cx="20" cy="20" r="4.5" fill="currentColor"/><path d="M20 9l3 8-3 3-3-3z M9 20l8-3 3 3-3 3z" fill="#0b6b45"/></symbol></svg>
 </head><body>
@@ -174,7 +180,7 @@ function build(text){
  recL.push('إطلاع أولياء الأمور على نتائج بناتهن لتعزيز الشراكة بين المدرسة والأسرة.');
  recL.push('الاستمرار في استخدام المنصة بعد اختبارات نافس للمراجعة الدورية.');
  const N=notes.slice(-4).reverse();
- const sections=[['thanks','شكر وتقدير'],['intro','المقدمة'],['goals','أهداف المنصة ومنهجية التقرير'],['kpi','المؤشرات العامة ونتائج الاختبارات'],['levels','توزيع المستويات والمشاركة'],['honor','لوحة الشرف وآراء الطالبات'],['rec','التوصيات'],['end','الخاتمة والاعتماد'],['grades','ملحق: سجل درجات الطالبات']];
+ const sections=[['thanks','شكر وتقدير'],['intro','المقدمة'],['goals','أهداف المنصة ومنهجية التقرير'],['kpi','المؤشرات العامة ونتائج الاختبارات'],['levels','توزيع المستويات والمشاركة'],['honor','لوحة الشرف وآراء الطالبات'],['rec','التوصيات'],['end','الخاتمة والاعتماد'],['grades','ملحق: سجل درجات الطالبات'],['classes','ملحق: تصنيف الطالبات وفق مستويات الأداء']];
  pg=0;let H='';
  H+=page('cover',`<div class="cover"><div class="clogos">${LOGO}</div><p class="brand">نافس العلوم</p>
  <h1>تقرير نتائج التدريب على الاختبارات الوطنية (نافس)</h1><p class="tag">مادة العلوم — الصف الثالث المتوسط</p>
@@ -186,7 +192,7 @@ function build(text){
  <p>والشكر موصول إلى معلمة المادة <b>الأستاذة نورة القحطاني</b> على جهودها المخلصة في متابعة الطالبات وتشجيعهن على التدريب المستمر.</p>
  <p>كما نشكر طالباتنا المتميزات على جدّيتهن وتفاعلهن، وأولياء الأمور على تعاونهم ومتابعتهم.</p>
  <p>سائلين الله أن يجعل هذا العمل خالصًا لوجهه، وأن يكتب لطالباتنا التوفيق والسداد.</p></div>`);
- H+=page('toc',`<h2>الفهرس</h2><p class="sub menu-note">اضغطي على أي قسم لفتحه</p><div class="menu">${sections.map((s,i)=>`<a href="#${s[0]}"><span class="ic">${i+1}</span><span>${s[1]}</span><span class="num">ص ${i+2+(i>0?1:0)}</span></a>`).join('')}</div>`);
+ H+=page('toc',`<h2>الفهرس</h2><p class="sub menu-note">اضغطي على أي قسم لفتحه</p><div class="menu">${sections.map((s,i)=>`<a href="#${s[0]}"><span class="ic">${i+1}</span><span>${s[1]}</span><span class="num">ص ${i===9?11+(names.length<=20?1:1+Math.ceil((names.length-20)/25)):i+2+(i>0?1:0)}</span></a>`).join('')}</div>`);
  H+=page('intro',`<h2>المقدمة</h2>
  <p>الحمد لله والصلاة والسلام على رسول الله، أما بعد:</p>
  <p>تحرص المدرسة على رفع مستوى طالباتها في الاختبارات الوطنية (نافس)، التي تقيس مدى تمكّن الطالبات من نواتج التعلم الأساسية. ومن هذا المنطلق أُعدّت منصة «نافس العلوم» لطالبات الصف الثالث المتوسط، لتكون بيئة تدريب إلكترونية ميسّرة تحاكي أسئلة نافس وتمنح الطالبة نتيجتها فور الانتهاء.</p>
@@ -215,6 +221,13 @@ function build(text){
  {const TT=tests.map(t=>t[0]);const G=names.map(n=>{const s={};B.filter(x=>x.n===n).forEach(x=>s[x.t]=x.s);const v=Object.values(s);return{n:clean(n),s,a:v.reduce((x,y)=>x+y,0)/v.length}}).sort((a,b)=>a.n.localeCompare(b.n,'ar'));
  const CH=[];{let i=0,k=0;while(i<G.length){const n=k?25:20;CH.push([i,G.slice(i,i+n)]);i+=n;k++}}CH.forEach(([st0,part],k)=>{const PER=0;
  H+=page(k?'grades'+k:'grades',`${k?'':'<h2>ملحق: سجل درجات الطالبات</h2><p class="sub">أعلى درجة لكل طالبة في كل اختبار (من 20)، مرتبة أبجديًا</p>'}<table class="gt"><thead><tr><th>#</th><th>الطالبة</th>${TT.map(t=>`<th>${t}</th>`).join('')}<th>المعدل</th></tr></thead><tbody>${part.map((r,i)=>`<tr><td>${st0+i+1}</td><td class="nm">${esc(r.n)}</td>${TT.map(t=>`<td class="${r.s[t]==null?'na':r.s[t]>=18?'hi':r.s[t]<10?'lo':''}">${r.s[t]??'–'}</td>`).join('')}<td class="av">${r.a.toFixed(1)}</td></tr>`).join('')}</tbody></table>${k===CH.length-1?'<p class="sub" style="margin-top:8px">– لم تؤدِّ الطالبة الاختبار &nbsp;·&nbsp; الأخضر 18 فأعلى &nbsp;·&nbsp; الأحمر أقل من 10</p>':''}`)})}
+ {const LVC=[['ممتاز',18,'#c9971c','90٪ فأعلى'],['جيد جداً',16,'#0e4f66','80٪ – أقل من 90٪'],['جيد',13,'#2a8db0','65٪ – أقل من 80٪'],['مقبول',10,'#7aa7b8','50٪ – أقل من 65٪'],['ضعيف',0,'#c8473b','أقل من 50٪']];
+ const CL=names.map(n=>{const a=sum[n]/cnt[n];const L=LVC.find(l=>a>=l[1]);return{n:clean(n),a,c:cnt[n],l:L[0],col:L[2]}}).sort((x,y)=>y.a-x.a||x.n.localeCompare(y.n,'ar'));
+ const lvCount=LVC.map(l=>[l[0],CL.filter(x=>x.l===l[0]).length,l[2]]);
+ const lvSum=`<div class="lvsum">${lvCount.map(([l,c,col])=>`<div style="background:${col}"><b>${c}</b><span>${l}<br>${Math.round(c*100/CL.length)}٪</span></div>`).join('')}</div>`;
+ const clsPages=(idBase,first)=>{let out='';let k=0;LVC.forEach(([l,,col,rng])=>{const L=CL.filter(x=>x.l===l);if(!L.length)return;for(let i=0;i<L.length;i+=22){const part=L.slice(i,i+22);
+  out+=page(k?idBase+k:idBase,`${k===0&&first?first:''}<div class="lvh"><i style="background:${col}"></i><b>${l}</b><span>${L.length} طالبة — ${rng}${i?' (تابع)':''}</span></div><table class="ct"><thead><tr><th>#</th><th style="text-align:start">الطالبة</th><th>الاختبارات المنجزة</th><th>المعدل /20</th><th>النسبة</th><th>المستوى</th></tr></thead><tbody>${part.map((r,j)=>`<tr><td>${i+j+1}</td><td class="nm">${esc(r.n)}</td><td>${r.c}</td><td><b>${r.a.toFixed(1)}</b></td><td>${Math.round(r.a*5)}٪</td><td><span class="pill" style="background:${col}">${l}</span></td></tr>`).join('')}</tbody></table>`);k++}});return out};
+ H+=clsPages('classes','<h2>ملحق: تصنيف الطالبات وفق مستويات الأداء</h2><p class="sub">حسب معدل كل طالبة في الاختبارات التي أدّتها (أعلى درجة في كل اختبار)</p>'+lvSum);}
  document.getElementById('R').innerHTML=H+'<div class="navbar noprint" id="nv"><button id="pv">السابق</button><button class="home" id="hm">الفهرس</button><button id="nx">التالي</button></div>';
  const P=[...document.querySelectorAll('.page')];document.body.classList.add('routed');if(location.hash==='#pdf'){setTimeout(()=>{try{window.print()}catch(e){}},2500)}
  const nv=document.getElementById('nv');
